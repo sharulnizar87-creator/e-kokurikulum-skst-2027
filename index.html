@@ -4,19 +4,63 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="192.png"><link rel="icon" href="192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4ed;color:#073f39;font:16px/1.55 system-ui;display:grid;place-items:center;min-height:100svh;padding:16px}main{width:min(100%,480px);background:white;border-radius:25px;overflow:hidden;box-shadow:0 18px 50px #073f3917}header,section{padding:clamp(20px,6vw,36px)}header{background:repeating-radial-gradient(circle at 110% 130%,transparent 0 18px,#ffffff0d 19px 20px),#073f39;color:white}b{letter-spacing:2px;color:#ffda79;font-size:12px}h1{font-size:clamp(26px,7vw,40px);margin:25px 0 0;letter-spacing:-1.3px}p{margin:0 0 20px}a,button{display:block;width:100%;text-align:center;border:0;padding:14px;border-radius:12px;background:#ffda79;font:inherit;font-weight:700;color:inherit;text-decoration:none;cursor:pointer}button{background:#e8f5ef;margin-top:10px}summary{cursor:pointer;font-weight:600}details{margin-top:22px;border-top:1px solid #dee9e5;padding-top:16px;font-size:15px}details p{margin:12px 0 0}#offline{color:#923706} [hidden]{display:none}
-</style>
+#panel{position:fixed;inset:0;background:white;display:flex;flex-direction:column}#panel a{padding:6px;font-size:14px;border-radius:0}iframe{flex:1;width:100%;border:0}#start{background:#ffda79}label{display:block;font-size:14px;margin-bottom:14px}#note{font-weight:600}</style>
 <main><header><b>PORTAL GURU · 2027</b><h1>e-Kokurikulum</h1>SK Seri Tunjong</header>
 <section><p>Gunakan akaun Google yang telah diluluskan oleh pentadbir sekolah.</p>
 <p id="offline" role="status" hidden>Tiada sambungan internet. Sambung semula untuk membuka portal dan menyimpan rekod.</p>
-<a href="https://e-kokurikulum-skst-2027.netlify.app/masuk.html">Log masuk dengan Google</a>
-<p style="font-size:14px;margin:12px 0 18px">Pada halaman seterusnya, tekan <strong>Teruskan dengan Google</strong> dan pilih akaun guru.</p>
-<a style="background:#e8f5ef" href="https://sites.google.com/moe-dl.edu.my/e-kokurikulum-skst-2027/full-page-embed" target="_blank" rel="noopener noreferrer">Buka Google Sites ↗</a>
+<label><input type="checkbox" id="keep"> Ingat saya pada peranti peribadi ini</label>
+<p id="note" role="status"></p><button id="start">Log masuk dengan Google</button>
+<button id="resume">Buka sesi tersimpan</button>
+<p style="font-size:14px;margin:16px 0">Pilih akaun guru dan tekan <strong>Teruskan ke SKST</strong> dalam masa 3 minit. Gunakan tab yang sama.</p>
 <button id="install" hidden>Pasang pada peranti</button>
 <details><summary>Cara tambah ke skrin utama</summary>
 <p><strong>Android</strong> — Buka halaman ini dalam Chrome. Tekan ⋮ dan pilih Tambahkan pada skrin utama, kemudian sahkan pemasangan atau pintasan.</p>
 <p><strong>iPhone</strong> — Buka halaman ini dalam Safari. Tekan Kongsi, pilih Tambah ke Skrin Utama dan tekan Tambah.</p></details>
-<details><summary>Bantuan log masuk</summary><p>Jika menggunakan pelayar dalam WhatsApp, buka pautan dalam Chrome atau Safari. Tekan butang kuning di atas. Guru baharu perlu menunggu kelulusan pentadbir. Gunakan pilihan Ingat saya hanya pada peranti peribadi.</p></details></section></main>
-<script>
+<details><summary>Bantuan log masuk</summary><p>Jika menggunakan pelayar dalam WhatsApp, buka pautan dalam Chrome atau Safari. Jika Google memaparkan ralat akaun, buka pelayar dengan satu akaun guru sahaja. Guru baharu perlu menunggu kelulusan pentadbir. Gunakan pilihan Ingat saya hanya pada peranti peribadi.</p></details></section></main>
+<div id="panel" hidden><a href="./">Kembali ke pelancar</a><iframe id="room" title="Portal guru" referrerpolicy="no-referrer" allow="fullscreen"></iframe></div><script>
+const signIn='https://script.google.com/macros/s/AKfycbwt6xZCcYK0vIV-TmLg857Ey0NuJjnXVqxMamyWlZnsS2HhouotRPdmRscillCMQY3ffw/exec';
+const portal='https://script.google.com/macros/s/AKfycbxY-GBjEburBRNAKfSLlgENCOBfBmq3vEHE_d8fhoIh4qGv2hvy6sHYQ7Apq-59Z9WasA/exec';
+const get=id=>document.getElementById(id), hex=a=>Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');
+const random=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+const proof=location.hash.slice(6),returned=location.hash.startsWith('#skst='),key='skst2027:pending';
+const opts=new URLSearchParams(location.search);
+history.replaceState(null,'',location.pathname);
+get('keep').checked=opts.get('ingat')==='1';
+get('start').onclick=async()=>{
+ if(!navigator.onLine)return;
+ try{
+ const secret=random(32);
+ const state=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret))));
+ sessionStorage.setItem(key,JSON.stringify({secret,keep:get('keep').checked,time:Date.now()}));
+ location.assign(signIn+'?state='+state);
+ }catch{get('note').textContent='Benarkan storan sementara dan gunakan Chrome atau Safari biasa.'}
+};
+function openRoom(data){
+ const ticket=random(16), frame=get('room');
+ const timer=setTimeout(()=>{get('note').textContent='Portal tidak dapat dimuatkan. Semak sambungan dan cuba lagi.';window.removeEventListener('message',receive);frame.src='about:blank'},30000);
+ function receive(e){
+ if(e.data?.skstReady!==ticket||!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;
+ let w=e.source;
+ for(let n=0;n<8&&w&&w!==frame.contentWindow;n++)w=w.parent;
+ if(!w||w!==frame.contentWindow)return;
+ clearTimeout(timer);window.removeEventListener('message',receive);
+ if(data)e.source.postMessage({ticket,skstLogin:data},e.origin);
+ document.querySelector('main').hidden=true;get('panel').hidden=false;
+ }
+ window.addEventListener('message',receive);
+ get('note').textContent='Membuka portal guru…';
+ frame.src=portal+'?portal=1&ready='+ticket+(data?'&googleReturn=1':'');
+}
+get('resume').onclick=()=>{if(navigator.onLine)openRoom(null)};
+if(returned){
+ try{
+ const item=JSON.parse(sessionStorage.getItem(key));sessionStorage.removeItem(key);
+ if(!item||Date.now()-item.time>900000||!/^[\w-]{80,550}\.[\w-]{43}$/.test(proof))throw Error();
+ openRoom({secret:item.secret,proof,keep:item.keep===true});
+ }catch{get('note').textContent='Sesi tamat. Mulakan semula di sini dan teruskan dalam tab yang sama.'}
+}else if(opts.get('mula')==='1')get('start').click();
+else if(opts.get('portal')==='1')get('resume').click();
+
 const btn=document.querySelector('#install');
 let promptEvent;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;btn.hidden=false});
@@ -26,3 +70,4 @@ function statusUpdate(){document.querySelector('#offline').hidden=navigator.onLi
 statusUpdate();['online','offline'].forEach(k=>addEventListener(k,statusUpdate));
 if('serviceWorker' in navigator && location.protocol!='file:') navigator.serviceWorker.register('./sw.js');
 </script></html>
+
