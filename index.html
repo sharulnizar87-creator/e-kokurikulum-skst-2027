@@ -3,30 +3,64 @@
 <title>e-Kokurikulum SKST 2027</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="192.png"><link rel="icon" href="192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef4ed;color:#073f39;font:16px/1.55 system-ui;display:grid;place-items:center;min-height:100svh;padding:16px}main{width:min(100%,480px);background:white;border-radius:25px;overflow:hidden;box-shadow:0 18px 50px #073f3917}header,section{padding:clamp(20px,6vw,36px)}header{background:repeating-radial-gradient(circle at 110% 130%,transparent 0 18px,#ffffff0d 19px 20px),#073f39;color:white}b{letter-spacing:2px;color:#ffda79;font-size:12px}h1{font-size:clamp(26px,7vw,40px);margin:25px 0 0;letter-spacing:-1.3px}p{margin:0 0 20px}a,button{display:block;width:100%;text-align:center;border:0;padding:14px;border-radius:12px;background:#ffda79;font:inherit;font-weight:700;color:inherit;text-decoration:none;cursor:pointer}button{background:#e8f5ef;margin-top:10px}summary{cursor:pointer;font-weight:600}details{margin-top:22px;border-top:1px solid #dee9e5;padding-top:16px;font-size:15px}details p{margin:12px 0 0}#offline{color:#923706} [hidden]{display:none!important}
-#panel{position:fixed;inset:0;background:white;display:flex;flex-direction:column}#panel a{padding:6px;font-size:14px;border-radius:0}iframe{flex:1;width:100%;border:0}#start{background:#ffda79}label{display:block;font-size:14px;margin-bottom:14px}#note{font-weight:600}#note:empty{display:none}#fix{margin:14px 0;padding:14px;background:#f4f7f6;border:1px solid #d5e5df;border-radius:14px}#fix p{margin:8px 0}#fix button,#fix a{font-size:15px;padding:10px}#fix button{border:1px solid #b6d5c9}#copymsg{overflow-wrap:anywhere}#resume{background:white;border:1px solid #c9d9d2}#access{width:100%;padding:14px;color:inherit;font:16px system-ui;border:1px solid #759d92;border-radius:12px;margin:5px 0 12px}label{display:block}#note{color:#97360e}#admin{margin:16px auto;background:none;font-size:14px;padding:5px;text-decoration:underline}</style>
+*{box-sizing:border-box}body{margin:0;background:#eef4ed;color:#073f39;font:16px/1.55 system-ui;display:grid;place-items:center;min-height:100svh;padding:16px}main{width:min(100%,480px);background:white;border-radius:25px;overflow:hidden;box-shadow:0 18px 50px #073f3917}header,section{padding:clamp(20px,6vw,36px)}header{background:repeating-radial-gradient(circle at 110% 130%,transparent 0 18px,#ffffff0d 19px 20px),#073f39;color:white}b{letter-spacing:2px;color:#ffda79;font-size:12px}h1{font-size:clamp(26px,7vw,40px);margin:25px 0 0;letter-spacing:-1.3px}p{margin:0 0 20px}a,button{display:block;width:100%;text-align:center;border:0;padding:14px;border-radius:12px;background:#ffda79;font:inherit;font-weight:700;color:inherit;text-decoration:none;cursor:pointer}button{background:#e8f5ef;margin-top:10px}button:disabled{opacity:.55;cursor:default}summary{cursor:pointer;font-weight:600}details{margin-top:22px;border-top:1px solid #dee9e5;padding-top:16px;font-size:15px}details p{margin:12px 0 0}details h3{font-size:15px;margin:16px 0 4px}details ul{margin:4px 0 0;padding-left:20px}#offline{color:#923706}[hidden]{display:none!important}
+#note{font-weight:600;color:#97360e}#note:empty{display:none}
+.warn{background:#fff4e0;border:1px solid #f1c27d;border-radius:14px;padding:14px;margin:0 0 18px;font-size:15px}.warn p{margin:0 0 10px}.warn a,.warn button{font-size:15px;padding:10px;margin-top:8px}
+#retry{background:#ffda79}#small{font-size:14px;margin:12px 0}
+#panel{position:fixed;inset:0;background:white;display:flex;flex-direction:column}#bar{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#073f39;color:white;font-size:13px}#bar a,#bar button{width:auto;margin:0;padding:6px 10px;font-size:13px;border-radius:8px}#bar a{background:#ffffff1f;color:white}#bar button{background:#ffda79;margin-left:auto}#bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+iframe{flex:1;width:100%;border:0}#admin{margin:16px auto 0;background:none;font-size:14px;padding:5px;text-decoration:underline}#adminNote{font-size:13px;text-align:center;margin:4px 0 0;color:#4d6b64}</style>
 <main><header><b>PORTAL GURU · 2027</b><h1>e-Kokurikulum</h1>SK Seri Tunjong</header>
-<section><p id="offline" role="status" hidden>Sambung internet untuk membuka portal.</p>
+<section>
+<div id="inapp" class="warn" hidden><p><strong>Anda membuka halaman ini dalam aplikasi lain</strong> (WhatsApp, Facebook, Telegram dan sebagainya). Portal guru mungkin kosong atau tidak dapat masuk di sini.</p><p id="inappHow">Tekan ⋮ atau ikon pelayar di penjuru, kemudian pilih <strong>Buka dalam Chrome</strong> (Android) atau <strong>Buka dalam Safari</strong> (iPhone).</p><a id="toChrome" hidden>Buka dalam Chrome</a></div>
+<p id="offline" role="status" hidden>Tiada internet. Sambung internet untuk membuka portal.</p>
+<div id="fail" class="warn" hidden><p><strong>Portal belum dapat dimuatkan.</strong></p><p>Biasanya ini berlaku kerana rangkaian (contohnya Wi-Fi sekolah) menyekat Google, atau halaman dibuka dalam aplikasi mesej. Cuba tukar ke <strong>data mudah alih</strong> dan buka dalam Chrome atau Safari.</p><button id="retry">Cuba lagi</button><button id="showAnyway">Papar portal juga</button></div>
 <p id="note" role="status">Memuatkan borang guru…</p>
 <button id="start">Buka borang guru</button>
-<button id="isolated">Cuba mod serasi</button>
-<p style="font-size:14px;margin:12px 0">Jika portal kosong atau Google Drive muncul, pilih mod serasi. Sesi dalam mod ini mungkin tidak disimpan apabila tab ditutup.</p>
-<a id="direct" href="https://script.google.com/macros/s/AKfycbxY-GBjEburBRNAKfSLlgENCOBfBmq3vEHE_d8fhoIh4qGv2hvy6sHYQ7Apq-59Z9WasA/exec" target="_blank" rel="noopener noreferrer">Buka borang dalam tab baharu ↗</a>
+<button id="isolated">Tidak dapat masuk? Cuba mod serasi</button>
+<p id="small">Mod serasi membuka portal tanpa akaun Google dalam pelayar. Ia membetulkan ralat <em>“Sambungan ke portal terganggu”</em> dan halaman Google Drive. Dalam mod ini anda perlu memasukkan kod setiap kali.</p>
 <button id="install" hidden>Pasang pada peranti</button>
+<details id="help"><summary>Bantuan masalah masuk</summary>
+<h3>“Kod tidak sepadan”</h3><ul>
+<li>Kod mengandungi <strong>20 huruf atau nombor</strong>. Sempang dan ruang tidak mengapa.</li>
+<li>Kod <strong>tidak</strong> menggunakan nombor <strong>0</strong> atau <strong>1</strong>. Jika anda nampak 0 atau 1, itu sebenarnya huruf <strong>O</strong> atau <strong>I</strong>.</li>
+<li>Salin baris kod sahaja, tanpa nama atau ayat lain.</li>
+<li>Jika masih ditolak, kod mungkin telah ditukar. Minta kod terkini daripada pentadbir SKST.</li></ul>
+<h3>“Sambungan ke portal terganggu”</h3><ul>
+<li>Tekan <strong>Tidak dapat masuk? Cuba mod serasi</strong> (butang kuning di bahagian atas portal).</li>
+<li>Jika masih gagal, buka halaman ini dalam tab <strong>Inkognito/Peribadi</strong>, atau log keluar akaun Google lain dalam pelayar.</li>
+<li>Semak sambungan internet, kemudian tekan Masuk sebagai guru sekali lagi.</li></ul>
+<h3>Skrin kosong atau “Memuatkan…” tidak berhenti</h3><ul>
+<li>Buka dalam Chrome (Android) atau Safari (iPhone), bukan dari dalam WhatsApp atau Facebook.</li>
+<li>Wi-Fi sekolah atau pejabat mungkin menyekat Google. Tukar ke data mudah alih.</li>
+<li>Tutup tab dan buka semula alamat ini: <strong>sharulnizar87-creator.github.io/e-kokurikulum-skst-2027</strong></li></ul>
+<h3>Halaman Google Drive / “Page not found”</h3><ul>
+<li>Ini berlaku apabila pelayar mempunyai beberapa akaun Google (contohnya DELIMa dan Gmail). Guru tidak memerlukan akaun Google. Gunakan halaman ini dan pilih mod serasi.</li>
+<li>Jangan gunakan pautan lama bermula script.google.com.</li></ul>
+<p><a id="direct" href="https://script.google.com/macros/s/AKfycbxY-GBjEburBRNAKfSLlgENCOBfBmq3vEHE_d8fhoIh4qGv2hvy6sHYQ7Apq-59Z9WasA/exec" target="_blank" rel="noopener noreferrer" style="background:#e8f5ef">Pilihan terakhir: buka portal dalam tab baharu ↗</a></p></details>
 <details><summary>Cara tambah ke skrin utama</summary>
 <p><strong>Android</strong> — Buka halaman ini dalam Chrome. Tekan ⋮ dan pilih Tambahkan pada skrin utama, kemudian sahkan pemasangan atau pintasan.</p>
 <p><strong>iPhone</strong> — Buka halaman ini dalam Safari. Tekan Kongsi, pilih Tambah ke Skrin Utama dan tekan Tambah.</p></details>
-<details><summary>Bantuan log masuk</summary><p>Salin kod lengkap termasuk semua huruf dan nombor. Jika kod ditolak, dapatkan kod terkini daripada pentadbir SKST. Gunakan Chrome atau Safari dan log keluar selepas menggunakan peranti bersama.</p></details><button id="admin">Pentadbir sahaja · Google</button></section></main>
-<div id="panel" hidden><a href="./?menu=1">Pilihan masuk dan bantuan</a><iframe id="room" title="Portal guru" referrerpolicy="no-referrer" allow="fullscreen"></iframe></div><script>
+<button id="admin">Pentadbir sahaja · Google</button><p id="adminNote">Pentadbir: jika halaman Google Drive muncul, buka tab Inkognito dan log masuk dengan satu akaun sahaja.</p></section></main>
+<div id="panel" hidden><div id="bar"><a href="./?menu=1">☰ Bantuan</a><span id="modeLabel"></span><button id="switchMode"></button></div><iframe id="room" title="Portal guru" referrerpolicy="no-referrer" allow="fullscreen"></iframe></div><script>
 const signIn='https://script.google.com/macros/s/AKfycbwt6xZCcYK0vIV-TmLg857Ey0NuJjnXVqxMamyWlZnsS2HhouotRPdmRscillCMQY3ffw/exec';
 const portal='https://script.google.com/macros/s/AKfycbxY-GBjEburBRNAKfSLlgENCOBfBmq3vEHE_d8fhoIh4qGv2hvy6sHYQ7Apq-59Z9WasA/exec';
+const WAIT=12000, modeKey='skst2027:mode', key='skst2027:pending';
 const get=id=>document.getElementById(id), hex=a=>Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');
 const random=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
-const proof=location.hash.slice(6),returned=location.hash.startsWith('#skst='),key='skst2027:pending';
+const proof=location.hash.slice(6),returned=location.hash.startsWith('#skst=');
 const opts=new URLSearchParams(location.search);
 history.replaceState(null,'',location.pathname);
-async function startLogin(mode){
+const canIsolate='credentialless' in HTMLIFrameElement.prototype;
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
 
+// Pelayar dalam aplikasi (WhatsApp, Facebook, Instagram, Telegram, TikTok, LINE, WeChat)
+const ua=navigator.userAgent, android=/Android/i.test(ua);
+if(/; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Telegram|WhatsApp/i.test(ua)){
+ get('inapp').hidden=false;
+ if(android){const a=get('toChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}
+}
+
+async function startLogin(mode){
  if(!navigator.onLine)return;
  try{
  const secret=random(32);
@@ -34,65 +68,81 @@ async function startLogin(mode){
  sessionStorage.setItem(key,JSON.stringify({secret,keep:false,time:Date.now()}));
  const next=new URL(signIn);
  next.searchParams.set('state',state);
- if(mode==='primary'){
- next.searchParams.set('authuser','0');
- location.assign(next.href);
- }else{
- const chooser=new URL('https://accounts.google.com/AccountChooser');
- chooser.searchParams.set('continue',next.href);
- location.assign(chooser.href);
- }
+ if(mode==='primary'){next.searchParams.set('authuser','0');location.assign(next.href)}
+ else{const chooser=new URL('https://accounts.google.com/AccountChooser');chooser.searchParams.set('continue',next.href);location.assign(chooser.href)}
  }catch{get('note').textContent='Benarkan storan sementara dan gunakan Chrome atau Safari biasa.'}
-};
+}
 get('admin').onclick=()=>startLogin('choose');
+
+let attempt=0, lastData=null, lastIsolated=false;
+function setButtons(busy){for(const id of ['start','isolated','retry','showAnyway'])get(id).disabled=busy}
+function display(isolated){
+ document.querySelector('main').hidden=true;get('panel').hidden=false;
+ get('modeLabel').textContent=isolated?'Mod serasi':'Portal guru';
+ const b=get('switchMode');
+ if(isolated){b.textContent='Mod biasa';b.onclick=()=>{store.set(modeKey,'');openRoom(null,false)}}
+ else if(canIsolate){b.hidden=false;b.textContent='Tidak dapat masuk? Mod serasi';b.onclick=()=>{store.set(modeKey,'serasi');openRoom(null,true)}}
+ else{b.textContent='Tidak dapat masuk?';b.onclick=()=>{location.assign('./?menu=1&bantuan=1')}}
+}
+function showFail(){
+ document.querySelector('main').hidden=false;get('panel').hidden=true;
+ get('fail').hidden=false;get('note').textContent='';setButtons(false);
+ get('fail').scrollIntoView({block:'center'});
+}
 function openRoom(data,isolated=false){
- if(!navigator.onLine){get('note').textContent='Tiada internet. Sambung semula dan cuba lagi.';return}
- const frame=get('room'),ticket=random(16);
+ if(!navigator.onLine){document.querySelector('main').hidden=false;get('panel').hidden=true;get('note').textContent='Tiada internet. Sambung semula dan cuba lagi.';return}
+ if(isolated&&!canIsolate)isolated=false;
+ const my=++attempt;lastData=data;lastIsolated=isolated;
+ // Bina iframe baharu supaya mod (dengan/tanpa kuki Google) benar-benar berubah
+ const old=get('room'),frame=document.createElement('iframe');
+ frame.id='room';frame.title='Portal guru';frame.referrerPolicy='no-referrer';frame.allow='fullscreen';
  if(isolated)frame.setAttribute('credentialless','');
- for(const id of ['start','isolated','admin'])get(id).disabled=true;
- if(!isolated)get('isolated').onclick=()=>location.replace('./?serasi=1');
- if(!isolated)get('isolated').disabled=false;
- get('admin').disabled=false;
- const display=()=>{document.querySelector('main').hidden=true;get('panel').hidden=false};
+ old.replaceWith(frame);
+ const ticket=random(16);
+ get('fail').hidden=true;setButtons(true);
+ if(get('panel').hidden)get('note').textContent=isolated?'Membuka mod serasi…':'Memuatkan portal sekolah…';
  const timer=setTimeout(()=>{
- window.removeEventListener('message',receive);
- if(!isolated&&!data&&'credentialless' in frame){location.replace('./?serasi=1');return}
- display();
- },22000);
+  window.removeEventListener('message',receive);
+  if(my!==attempt)return;
+  // Mod biasa gagal: cuba mod serasi secara automatik (Chrome/Edge)
+  if(!isolated&&!data&&canIsolate){openRoom(null,true);return}
+  showFail();
+ },WAIT);
  function receive(e){
- if(e.data?.skstReady!==ticket||!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;
- let w=e.source;
- for(let n=0;n<8&&w&&w!==frame.contentWindow;n++)w=w.parent;
- if(!w||w!==frame.contentWindow)return;
- clearTimeout(timer);window.removeEventListener('message',receive);
- if(data)e.source.postMessage({ticket,skstLogin:data},e.origin);
- display();
+  if(my!==attempt||e.data?.skstReady!==ticket||!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;
+  let w=e.source;
+  for(let n=0;n<8&&w&&w!==frame.contentWindow;n++)w=w.parent;
+  if(!w||w!==frame.contentWindow)return;
+  clearTimeout(timer);window.removeEventListener('message',receive);
+  if(data)e.source.postMessage({ticket,skstLogin:data},e.origin);
+  setButtons(false);display(isolated);
  }
  window.addEventListener('message',receive);
- get('note').textContent=isolated?'Membuka mod serasi…':'Memuatkan portal sekolah…';
  frame.src=portal+'?portal=1&ready='+ticket+(data?'&googleReturn=1':'');
 }
-get('start').onclick=()=>openRoom(null);
-get('isolated').onclick=()=>openRoom(null,true);
+get('start').onclick=()=>{store.set(modeKey,'');openRoom(null,false)};
+get('isolated').onclick=()=>{store.set(modeKey,'serasi');openRoom(null,true)};
+get('retry').onclick=()=>openRoom(lastData,lastIsolated);
+get('showAnyway').onclick=()=>{attempt++;get('fail').hidden=true;setButtons(false);display(lastIsolated)};
+if(!canIsolate){get('isolated').hidden=true;get('small').textContent='Jika muncul “Sambungan ke portal terganggu” atau halaman Google Drive, buka halaman ini dalam tab Peribadi/Inkognito.'}
+
 if(returned){
  try{
  const item=JSON.parse(sessionStorage.getItem(key));sessionStorage.removeItem(key);
  if(!item||Date.now()-item.time>900000||!/^[\w-]{80,550}\.[\w-]{43}$/.test(proof))throw Error();
  openRoom({secret:item.secret,proof,keep:item.keep===true});
  }catch{get('note').textContent='Sesi tamat. Mulakan semula di sini dan teruskan dalam tab yang sama.'}
-}else if(opts.get('menu')!=='1')openRoom(null,opts.get('serasi')==='1');
-else get('note').textContent='Pilihan masuk dan bantuan';
+}else if(opts.get('menu')==='1'){
+ get('note').textContent='Pilihan masuk dan bantuan';
+ if(opts.get('bantuan')==='1')get('help').open=true;
+}else openRoom(null,opts.get('serasi')==='1'||store.get(modeKey)==='serasi');
 
-const btn=document.querySelector('#install');
+const btn=get('install');
 let promptEvent;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;btn.hidden=false});
 btn.onclick=async()=>{btn.hidden=true;await promptEvent.prompt();promptEvent=null};
 window.addEventListener('appinstalled',()=>btn.hidden=true);
-function statusUpdate(){document.querySelector('#offline').hidden=navigator.onLine}
+function statusUpdate(){get('offline').hidden=navigator.onLine}
 statusUpdate();['online','offline'].forEach(k=>addEventListener(k,statusUpdate));
 if('serviceWorker' in navigator && location.protocol!='file:') navigator.serviceWorker.register('./sw.js');
 </script></html>
-
-
-
-

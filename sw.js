@@ -1,4 +1,4 @@
-const prefix='skst:'+self.registration.scope+':', version=prefix+'7';
+const prefix='skst:'+self.registration.scope+':', version=prefix+'8';
 const files=['./','index.html','manifest.webmanifest','192.png','512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(url=>new Request(url,{cache:"reload"}))))));
 self.skipWaiting();
