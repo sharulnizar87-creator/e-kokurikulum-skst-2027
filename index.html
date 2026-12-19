@@ -1,0 +1,26 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073f39"><meta name="referrer" content="no-referrer">
+<title>e-Kokurikulum SKST 2027</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="192.png"><link rel="icon" href="192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4ed;color:#073f39;font:16px/1.55 system-ui;display:grid;place-items:center;min-height:100svh;padding:16px}main{width:min(100%,480px);background:white;border-radius:25px;overflow:hidden;box-shadow:0 18px 50px #073f3917}header,section{padding:clamp(20px,6vw,36px)}header{background:repeating-radial-gradient(circle at 110% 130%,transparent 0 18px,#ffffff0d 19px 20px),#073f39;color:white}b{letter-spacing:2px;color:#ffda79;font-size:12px}h1{font-size:clamp(26px,7vw,40px);margin:25px 0 0;letter-spacing:-1.3px}p{margin:0 0 20px}a,button{display:block;width:100%;text-align:center;border:0;padding:14px;border-radius:12px;background:#ffda79;font:inherit;font-weight:700;color:inherit;text-decoration:none;cursor:pointer}button{background:#e8f5ef;margin-top:10px}summary{cursor:pointer;font-weight:600}details{margin-top:22px;border-top:1px solid #dee9e5;padding-top:16px;font-size:15px}details p{margin:12px 0 0}#offline{color:#923706} [hidden]{display:none}
+</style>
+<main><header><b>PORTAL GURU · 2027</b><h1>e-Kokurikulum</h1>SK Seri Tunjong</header>
+<section><p>Gunakan akaun Google yang telah diluluskan oleh pentadbir sekolah.</p>
+<p id="offline" role="status" hidden>Tiada sambungan internet. Sambung semula untuk membuka portal dan menyimpan rekod.</p>
+<a href="https://sites.google.com/moe-dl.edu.my/e-kokurikulum-skst-2027/full-page-embed" target="_blank" rel="noopener noreferrer">Buka portal guru ↗</a>
+<button id="install" hidden>Pasang pada peranti</button>
+<details><summary>Cara tambah ke skrin utama</summary>
+<p><strong>Android</strong> — Buka halaman ini dalam Chrome. Tekan ⋮ dan pilih Tambahkan pada skrin utama, kemudian sahkan pemasangan atau pintasan.</p>
+<p><strong>iPhone</strong> — Buka halaman ini dalam Safari. Tekan Kongsi, pilih Tambah ke Skrin Utama dan tekan Tambah.</p></details>
+<details><summary>Bantuan log masuk</summary><p>Jika menggunakan pelayar dalam WhatsApp, buka pautan dalam Chrome atau Safari. Pilih Log masuk dengan Google pada portal. Guru baharu perlu menunggu kelulusan pentadbir. Gunakan pilihan Ingat saya hanya pada peranti peribadi.</p></details></section></main>
+<script>
+const btn=document.querySelector('#install');
+let promptEvent;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;btn.hidden=false});
+btn.onclick=async()=>{btn.hidden=true;await promptEvent.prompt();promptEvent=null};
+window.addEventListener('appinstalled',()=>btn.hidden=true);
+function statusUpdate(){document.querySelector('#offline').hidden=navigator.onLine}
+statusUpdate();['online','offline'].forEach(k=>addEventListener(k,statusUpdate));
+if('serviceWorker' in navigator && location.protocol!='file:') navigator.serviceWorker.register('./sw.js');
+</script></html>
