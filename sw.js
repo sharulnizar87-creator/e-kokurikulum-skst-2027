@@ -1,4 +1,4 @@
-const prefix='skst:'+self.registration.scope+':', version=prefix+'1';
+const prefix='skst:'+self.registration.scope+':', version=prefix+'2';
 const files=['./','index.html','manifest.webmanifest','192.png','512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)))).then(()=>clients.claim())));
