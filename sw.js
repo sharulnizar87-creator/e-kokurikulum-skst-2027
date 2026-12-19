@@ -1,4 +1,4 @@
-const prefix='skst:'+self.registration.scope+':', version=prefix+'5';
+const prefix='skst:'+self.registration.scope+':', version=prefix+'6';
 const files=['./','index.html','manifest.webmanifest','192.png','512.png'].map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(url=>new Request(url,{cache:"reload"}))))));
 self.skipWaiting();
@@ -7,5 +7,6 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!files.includes(e.request.url))return;
  e.respondWith(fetch(e.request).catch(()=>caches.open(version).then(c=>c.match(e.request))));
 });
+
 
 
